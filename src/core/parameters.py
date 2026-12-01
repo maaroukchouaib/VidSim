@@ -59,6 +59,11 @@ class Parameters:
     VEGETATION_DENSITY_LEVEL = 5  # arbitrary unit
     scale_factor = 100   # Misc. scaling factor
     zero = 1             # Value for dropped/zero compression blocks
+    rtos_enabled = False
+    RTOS_CTX_SWITCH_CYCLES = 120
+    RTOS_SLEEP_MIN_US = 2000.0
+    RTOS_FRAME_DEADLINE_US = None
+    RADIO_BITRATE_BPS = 250000.0
 
     @classmethod
     def setup_directories(cls):
@@ -184,6 +189,11 @@ class Parameters:
         cls.HUMIDITY_LEVEL = 70  # percent
         cls.VEGETATION_DENSITY_LEVEL = 5  # arbitrary unit
         cls.scale_factor = 100
+        cls.rtos_enabled = False
+        cls.RTOS_CTX_SWITCH_CYCLES = 120
+        cls.RTOS_SLEEP_MIN_US = 2000.0
+        cls.RTOS_FRAME_DEADLINE_US = None
+        cls.RADIO_BITRATE_BPS = 250000.0
     
 
 

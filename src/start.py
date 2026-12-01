@@ -249,6 +249,9 @@ def _build_parser() -> argparse.ArgumentParser:
         help="Directory where generated plots will be saved (default: <trace>/plots).",
     )
 
+    core_parser.add_argument("--rtos", dest="rtos_enabled", action="store_true", default=None, help="Enable FreeRTOS discrete-event simulation")
+    core_parser.add_argument("--radio-bitrate", dest="RADIO_BITRATE_BPS", type=float, default=None, help="Radio bitrate in bps (default: 250000)")
+    core_parser.add_argument("--frame-deadline", dest="RTOS_FRAME_DEADLINE_US", type=float, default=None, help="Per-frame deadline in microseconds")
     return parser
 
 
@@ -280,6 +283,9 @@ def _apply_overrides(args: argparse.Namespace) -> None:
         "ENVIRONMENT",
         "HUMIDITY_LEVEL",
         "VEGETATION_DENSITY_LEVEL",
+        "rtos_enabled",
+        "RADIO_BITRATE_BPS",
+        "RTOS_FRAME_DEADLINE_US",
     ]
 
     for field in override_fields:

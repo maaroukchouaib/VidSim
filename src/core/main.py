@@ -52,6 +52,11 @@ def run_coding():
         util.delete_folder_content(para.masks_dir)
         util.make_dir(para.masks_dir)
         frame_nb = cap.capture_frames()
+        if getattr(para, 'rtos_enabled', False):
+            from rtos.tasks import SurveillanceNode
+            node = SurveillanceNode(para, frame_nb)
+            node.run()
+            return
         for i in range(1,frame_nb+1):
             frame_record = trace.frame_record()
             frame_record.frameNb = i

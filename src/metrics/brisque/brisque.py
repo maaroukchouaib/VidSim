@@ -16,8 +16,8 @@ class BRISQUE:
     def __init__(self, url=False):
 
         self.url = url
-        self.model = os.path.join('C:\\Users\\Asus ZenBook\\vscodeProjects\\vidsim\\brisque\models', "svm.txt")
-        self.norm = os.path.join('C:\\Users\\Asus ZenBook\\vscodeProjects\\vidsim\\brisque\models', "normalize.pickle")
+        self.model = os.path.join(os.path.join(os.path.dirname(os.path.abspath(__file__)), "models"), "svm.txt")
+        self.norm = os.path.join(os.path.join(os.path.dirname(os.path.abspath(__file__)), "models"), "normalize.pickle")
 
         # Load in model
         self.model = svmutil.svm_load_model(self.model)
@@ -179,6 +179,7 @@ class BRISQUE:
         scaled_brisque_features = self.scale_features(brisque_features)
         #print(type(scaled_brisque_features))  #  should #print <class 'numpy.ndarray'>
         PRECOMPUTED = 4
+        scaled_brisque_features = [float(np.asarray(v).reshape(-1)[0]) for v in scaled_brisque_features]
         x, idx = svmutil.gen_svm_nodearray(
             scaled_brisque_features,
             isKernel=(self.model.param.kernel_type == PRECOMPUTED))
