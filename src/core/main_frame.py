@@ -1,4 +1,4 @@
-# main_frame.py
+﻿# main_frame.py
 # Handles main frame encoding and ROI main frame encoding for video compression,
 # including DCT, quantization, block layered entropy encoding, packetization, and reference reconstructions.
 # Used to initialize the compression process for base/intra-frames, using standard or ROI logic.
@@ -568,7 +568,7 @@ def getEncodingEnergyM(frameBlocksNb,quantifFrame):
         quantifCycles *= para.CYCLES_PER_MUL
         dctCycles = para.CYCLES_PER_ADD * addBIN + para.CYCLES_PER_SHIFT * shiftBIN
 
-    energy = (quantifCycles + dctCycles) * frameBlocksNb / 1000 * para.POWER /para.PROC_CLOCK
+    energy = (quantifCycles + dctCycles * frameBlocksNb) / 1000 * para.POWER / para.PROC_CLOCK
     return energy / 1000.0  # mJ
 
 
